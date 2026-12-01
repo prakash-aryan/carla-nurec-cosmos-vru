@@ -30,7 +30,7 @@ carla-nurec-cosmos-vru/
 ├── scenarios/
 │   ├── vru_cpnc_occluded_child.scenic       # Occluded child dart-out behind parked van
 │   ├── vru_cpna_distracted_jaywalk.scenic   # Distracted pedestrian with mid-lane pause
-│   ├── vru_wheelchair_crosswalk.scenic      # Slow crossing behind curbside occluder
+│   ├── vru_wheelchair_crosswalk.scenic      # Slow single-pedestrian crossing behind curbside occluder
 │   ├── vru_cbna_cyclist_cutin.scenic        # Cyclist emerging past parked SUV
 │   └── nurec_hybrid_vru_dartout.scenic      # VRU dart-out template for CARLA hybrid_run.py
 ├── vru_benchmark/
@@ -143,9 +143,11 @@ python -m vru_benchmark.capture \
 For each scenario directory under `runs/clips/<scenario>/`, this writes:
 
 - `ue5_rt_lens_s<seed>.mp4`: path-traced `sensor.camera.rt_lens` RGB video
-- `nurec_hybrid_s<seed>.mp4`: depth-occluded Two-Pass NuRec Hybrid composite video
-- `control_depth.mp4` and `control_seg.mp4`: pixel-aligned inverse-depth and CityScapes semantic control videos for Cosmos 3
-- `gt_tracks.json`: synchronized per-frame 2D bounding boxes, distance and timing metadata
+- `nurec_hybrid_s<seed>.mp4`: depth-occluded Two-Pass CARLA OpenDRIVE hybrid stand-in composite video (live NRE `.usdz` execution uses `vru_benchmark.nurec_hybrid_plugin` in Section 6)
+- `control_depth.mp4` and `control_seg.mp4`: pixel-aligned inverse-depth and CityScapes semantic control videos for Cosmos 3 Nano (fed alongside `ue5_rt_lens_s0.mp4`)
+- `gt_tracks.json`: synchronized per-frame 2D bounding boxes, 2D pixel-visibility occlusion ratio, distance and timing metadata
+
+Note: `vru_benchmark.capture` executes deterministic Python scenario specifications (`SCENARIOS`, including the 66-bone distracted posture and the adult-plus-child `vru_slow_occluded_pair` crossing), whereas `scenarios/*.scenic` provides interactive Scenic 3.1.1 templates (including the single-pedestrian `vru_wheelchair_crosswalk.scenic`).
 
 ---
 
