@@ -46,7 +46,7 @@ carla-nurec-cosmos-vru/
 
 ## Prerequisites
 
-- Ubuntu 22.04 or 24.04 with an NVIDIA RTX GPU (`16 GB` VRAM or more for CARLA 1.0 path-traced `rt_lens`; `46 GB` VRAM GPU such as L40S for `nvidia/Cosmos3-Nano`)
+- Ubuntu 22.04 or 24.04 with an NVIDIA RTX GPU (`16 GB` VRAM or more for CARLA 1.0 path-traced `rt_lens`; `48 GB` VRAM GPU such as L40S for `nvidia/Cosmos3-Nano`)
 - CARLA 1.0 Linux package (`CARLA_1.0` with `Town10HD_Opt`)
 - Python 3.12 (`uv` or standard `venv`), `ffmpeg` and Docker with NVIDIA Container Toolkit (for optional Cosmos 3 Nano and NRE containers)
 
