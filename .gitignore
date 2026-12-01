@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.usdz
+*.mp4
+*.avi
+*.csv
+*.xodr
+*.snet
+runs/
+output/
+.pytest_cache/
+*.egg-info/
